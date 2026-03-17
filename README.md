@@ -95,6 +95,8 @@ curl --location 'http://127.0.0.1:8000/restaurant/menu/items' \
 
 4. Get menu items
 
+All items.  
+
 **Request**
 
 ```bash
@@ -122,11 +124,41 @@ curl --location 'http://127.0.0.1:8000/restaurant/menu/items' \
 
 ```
 
+Single item.  
+
+**Request**
+
+```bash
+curl --location 'http://127.0.0.1:8000/restaurant/menu/items/1' \
+--header 'Authorization: Token <yourtoken>'
+```
+
+**Response*
+
+```json
+    {
+        "id": 1,
+        "title": "Menu 1",
+        "price": "12.00",
+        "inventory": 100
+    }
+
+```
+
 2. Create a Reservation
 
 **Request**
 
 ```bash
+
+curl --location 'http://127.0.0.1:8000/restaurant/booking/tables/' \
+--header 'Authorization: Token <yourtoken>' \
+--header 'Content-Type: application/json' \
+--data '{
+    "name": "Engel Pinto",
+    "no_of_guests": 2,
+    "booking_date": "2026-03-17 16:00:00"
+}'
 
 ```
 
@@ -134,10 +166,19 @@ curl --location 'http://127.0.0.1:8000/restaurant/menu/items' \
 
 ```json
 
+{
+    "id": 2,
+    "name": "Engel Pinto",
+    "no_of_guests": 2,
+    "booking_date": "2026-03-17T16:00:00Z"
+}
+
 ```
 
 
 3. Get reservation
+
+All reservations.  
 
 **Request**
 ```bash
@@ -156,4 +197,23 @@ curl --location 'http://127.0.0.1:8000/restaurant/booking/tables' \
         "booking_date": "2026-03-10T20:30:00Z"
     }
 ]
+```
+
+Single reservation.  
+
+**Request**
+```bash
+curl --location 'http://127.0.0.1:8000/restaurant/booking/tables/1' \
+--header 'Authorization: Token <yourtoken>'
+```
+
+**Response**
+
+```json
+    {
+        "id": 1,
+        "name": "Angel",
+        "no_of_guests": 3,
+        "booking_date": "2026-03-10T20:30:00Z"
+    }
 ```
