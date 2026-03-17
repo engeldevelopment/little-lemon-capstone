@@ -7,6 +7,20 @@ on:
 
 jobs:
   test:
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: 12345678
+          MYSQL_DATABASE: capstone
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
@@ -24,12 +38,11 @@ jobs:
         run: |
           cp .env.example .env
 
-      - name: Set up mysql
-        uses: mirromutth/mysql-action@v1.1
-        with:
-          host port: 3306
-          mysql root password: '12345678'
-          mysql database: capstone
+      - name: Wait for MySQL
+        run: |
+          while ! mysqladmin ping -h"127.0.0.1" -P"3306" --silent; do
+            sleep 1
+          done
 
       - name: Run test
         run: uv run manage.py test
